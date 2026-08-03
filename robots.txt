@@ -1,0 +1,8 @@
+# robots.txt
+# Replace YOURDOMAIN.com below with your real domain.
+
+User-agent: *
+Allow: /
+Disallow: /legal.html
+
+Sitemap: https://YOURDOMAIN.com/sitemap.xml

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  BLOG POST TEMPLATE — sensory site
+  ------------------------------------------------------------
+  To publish a new post:
+    1. Duplicate this file inside the /writing folder.
+    2. Rename it to something readable and permanent, e.g.
+       grocery-store.html   (this becomes part of the web address)
+    3. Change everything marked EDIT below.
+    4. Add a link to it from the Writing section of index.html.
+    5. Add the new address to sitemap.xml.
+  Do not change anything else. Styling lives in ../styles.css,
+  so a design change made there updates every post at once.
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- EDIT: page title. Shows in the browser tab and in search results. -->
+<title>Why the grocery store is the hardest room in town — Christopher Auer</title>
+
+<!-- EDIT: one sentence. This is what appears under the title in Google. -->
+<meta name="description" content="Fluorescent light, echoing sound, unpredictable movement, and a time limit. What makes certain environments so costly for a sensory-sensitive child, and how to plan around them.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+/* Post-specific layout only. Everything else comes from styles.css. */
+.article{max-width:680px;margin:0 auto;padding:calc(58px * var(--pad)) 24px calc(48px * var(--pad));}
+.article .kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin:0 0 18px;}
+.article h1{font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.16;margin:0 0 18px;}
+.article .standfirst{font-size:1.14rem;color:var(--ink-soft);margin:0 0 30px;}
+.article .byline{font-size:.88rem;color:var(--ink-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 38px;}
+.article h2{font-size:1.5rem;margin:38px 0 12px;}
+.article h3{font-size:1.18rem;margin:30px 0 10px;}
+.article p{margin:0 0 20px;}
+.article ul,.article ol{margin:0 0 20px;padding-left:22px;}
+.article li{margin-bottom:9px;}
+.article blockquote{
+  margin:30px 0;padding:4px 0 4px 22px;border-left:3px solid var(--lav);
+  font-family:'Newsreader',serif;font-size:1.2rem;font-style:italic;color:var(--ink-soft);
+}
+.article .aside{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin:30px 0;}
+.article .aside h3{margin-top:0;}
+.postfoot{border-top:1px solid var(--line);margin-top:44px;padding-top:26px;}
+.postfoot a.back{font-size:.9rem;color:var(--sage);}
+</style>
+</head>
+<body>
+
+<a class="btn" href="#main" style="position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;z-index:200;" onfocus="this.style.left='12px';this.style.top='12px'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="mark" href="../index.html">Christopher Auer<span>, MA</span></a>
+    <nav class="main">
+      <a href="../index.html#books">Books</a>
+      <a href="../index.html#audio">Audiobook</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#resources">Resources</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <button class="sens-btn" id="openPanel" aria-expanded="false" aria-controls="sensPanel">
+      <span class="dot" aria-hidden="true"></span> Sensory settings
+    </button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="panel" id="sensPanel" aria-label="Sensory settings" role="dialog" aria-modal="false">
+  <button class="close" id="closePanel" aria-label="Close sensory settings">&times;</button>
+  <h2>Sensory settings</h2>
+  <p class="sub">Adjust the page to suit you. Nothing here is saved or tracked — it applies while you're reading.</p>
+  <div class="field">
+    <label id="lbl-size">Text size</label>
+    <div class="seg" role="group" aria-labelledby="lbl-size">
+      <button data-set="scale" data-val="0.94" aria-pressed="false">Small</button>
+      <button data-set="scale" data-val="1" aria-pressed="true">Default</button>
+      <button data-set="scale" data-val="1.15" aria-pressed="false">Large</button>
+      <button data-set="scale" data-val="1.32" aria-pressed="false">Larger</button>
+    </div>
+  </div>
+  <div class="field">
+    <label id="lbl-lh">Line spacing</label>
+    <div class="seg" role="group" aria-labelledby="lbl-lh">
+      <button data-set="lh" data-val="1.5" aria-pressed="false">Tight</button>
+      <button data-set="lh" data-val="1.65" aria-pressed="true">Default</button>
+      <button data-set="lh" data-val="1.95" aria-pressed="false">Open</button>
+    </div>
+  </div>
+  <div class="field">
+    <label id="lbl-quiet">Visual intensity</label>
+    <div class="seg" role="group" aria-labelledby="lbl-quiet">
+      <button data-toggle="quiet" data-val="off" aria-pressed="true">Standard</button>
+      <button data-toggle="quiet" data-val="on" aria-pressed="false">Quiet</button>
+    </div>
+  </div>
+  <div class="field">
+    <label id="lbl-motion">Movement</label>
+    <div class="seg" role="group" aria-labelledby="lbl-motion">
+      <button data-toggle="motion" data-val="on" aria-pressed="true">Allowed</button>
+      <button data-toggle="motion" data-val="off" aria-pressed="false">Stopped</button>
+    </div>
+  </div>
+  <p class="note">Quiet mode softens colour, removes decorative shapes, and opens up spacing. If your device already asks for reduced motion, this page follows that without you doing anything.</p>
+</aside>
+
+<main id="main">
+<article class="article">
+
+  <!-- EDIT: category or short label -->
+  <p class="kicker">Everyday environments</p>
+
+  <!-- EDIT: headline. Should match the <title> above, roughly. -->
+  <h1>Why the grocery store is the hardest room in town</h1>
+
+  <!-- EDIT: one or two sentences setting up the piece. -->
+  <p class="standfirst">Fluorescent light, echoing sound, unpredictable movement, and a time limit. Almost every difficult ingredient in one building — and it's a place you can't simply avoid.</p>
+
+  <!-- EDIT: date. Keep the format consistent across posts. -->
+  <p class="byline">Christopher Auer · 3 August 2026 · 6 minute read</p>
+
+  <!-- ============ EDIT EVERYTHING BELOW THIS LINE ============ -->
+
+  <p>Opening paragraph. Start with the specific scene rather than the general principle — a parent recognises their own Tuesday afternoon faster than they recognise a definition.</p>
+
+  <h2>A section heading</h2>
+
+  <p>Body paragraph. Keep sentences short enough to be read on a phone in a waiting room, which is where most of this will be read.</p>
+
+  <p>Another paragraph.</p>
+
+  <blockquote>A pulled quote, or a line worth sitting with on its own. Use sparingly — one per post at most.</blockquote>
+
+  <h2>Another section</h2>
+
+  <p>More body text.</p>
+
+  <ul>
+    <li>A practical point</li>
+    <li>Another practical point</li>
+    <li>A third</li>
+  </ul>
+
+  <div class="aside">
+    <h3>If you take one thing from this</h3>
+    <p>Use this box for the single most useful, most immediately actionable idea in the piece. Many readers will only read this.</p>
+  </div>
+
+  <h2>Closing</h2>
+
+  <p>Final paragraph. End on something a reader can do rather than something they should feel.</p>
+
+  <!-- ============ EDIT EVERYTHING ABOVE THIS LINE ============ -->
+
+  <div class="postfoot">
+    <p style="margin:0 0 18px;font-size:.95rem;color:var(--ink-soft);">
+      New writing, the book editions, and the audiobook — one email when something actually happens.
+      <a href="../index.html#signup">Join the list</a>.
+    </p>
+    <a class="back" href="../index.html#writing">&larr; All writing</a>
+  </div>
+
+</article>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <p style="margin:0 0 6px;color:var(--sand);font-family:'Newsreader',serif;font-size:1.05rem;">Christopher Auer, MA</p>
+      <p style="margin:0;">Sensory processing, explained for the people living it.</p>
+    </div>
+    <div>
+      <p style="margin:0 0 6px;">More</p>
+      <p style="margin:0;"><a href="../legal.html">Privacy and terms</a></p>
+    </div>
+    <div>
+      <p style="margin:0;">Nothing here is medical advice. For a diagnosis or a treatment plan, see a licensed occupational therapist or physician.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, body=document.body;
+  var panel=document.getElementById('sensPanel'), scrim=document.getElementById('scrim');
+  var openBtn=document.getElementById('openPanel'), closeBtn=document.getElementById('closePanel');
+  function setPanel(open){
+    panel.setAttribute('data-open',open); scrim.setAttribute('data-open',open);
+    openBtn.setAttribute('aria-expanded',open);
+    if(open){closeBtn.focus();}else{openBtn.focus();}
+  }
+  openBtn.addEventListener('click',function(){setPanel(true);});
+  closeBtn.addEventListener('click',function(){setPanel(false);});
+  scrim.addEventListener('click',function(){setPanel(false);});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && panel.getAttribute('data-open')==='true'){setPanel(false);}
+  });
+  function pressGroup(btn){
+    var g=btn.parentElement.querySelectorAll('button');
+    for(var i=0;i<g.length;i++){g[i].setAttribute('aria-pressed','false');}
+    btn.setAttribute('aria-pressed','true');
+  }
+  panel.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-set],button[data-toggle]'); if(!b) return;
+    pressGroup(b);
+    if(b.dataset.set){ root.style.setProperty('--'+b.dataset.set,b.dataset.val); }
+    else if(b.dataset.toggle==='quiet'){ body.classList.toggle('quiet', b.dataset.val==='on'); }
+    else if(b.dataset.toggle==='motion'){ body.classList.toggle('reduce-motion', b.dataset.val==='off'); }
+  });
+})();
+</script>
+</body>
+</html>
